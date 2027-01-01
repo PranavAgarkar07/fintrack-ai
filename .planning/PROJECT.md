@@ -36,6 +36,7 @@ At any moment, opening the app shows the correct amount owed to/by each friend �
 - **Friend participation:** friends may install the app and should ideally see the same state, but graceful degradation to individual/solo usage is acceptable and required — sync is optional for v1 usefulness.
 - **Repo state:** existing `backend/` Django code (transactions, CSV parser, auto-categorize) is a prior experiment — user chose **fresh start**; it stays in the repo untouched but out of product scope.
 - **Landing screen:** user explicitly wants an evidence-based answer for the best home screen (balances overview vs. other patterns) — is deferred to research; not pre-decided.
+- **Portfolio visibility:** the user cares that the project is impressive "to a recruiter or an industry expert" — clean architecture, evidence-based decisions, and working vertical slices are part of the definition of quality, not just functional goals.
 
 ## Constraints
 
