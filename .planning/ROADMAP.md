@@ -31,12 +31,13 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Force-killing the app and reopening shows exactly the same friends, entries, and balances — no hot-path-only state, everything persisted on disk.
   4. Every ledger operation succeeds with the network fully disabled, and the app contains no signup, login, or account requirement anywhere.
   5. The migration harness is proven (schema snapshots + migration tests pass), so future schema changes can never brick an existing install.
-**Plans**: 3 plans (provisional)
+**Plans**: 4 plans (refined at planning from 3 provisional — environment gate split out, vertical slice kept last)
 
 Plans:
-- [ ] 01-01: Project scaffold + Drift schema — friends + append-only entries (direction enum, positive integer paise, UUIDv7 PKs, UTC timestamps, tombstones) + migration harness with schema snapshots
-- [ ] 01-02: Pure-Dart domain (Money/int-paise, EntryDirection, LedgerMath) + LedgerRepository as the single read/write path with transactional invariants
-- [ ] 01-03: Vertical slice — minimal friend CRUD + two-direction entry writes through the repository, proving add friend → add entries → correct signed net + cold-restart persistence + offline operation
+- [ ] 01-01-PLAN.md — Wave 0: install Flutter 3.47 stable (doctor-green gate) + `flutter create` scaffold at `app/` with pinned deps + placeholder root + manifest privacy/backup posture (no network permission, Option-B backup)
+- [ ] 01-02-PLAN.md — Drift schema — friends + append-only entries (iPaid=0 enum order, positive integer paise CHECK, UUIDv7 PKs, UTC timestamps, tombstones, `reverses_entry_id`) + make-migrations v1 snapshot + DB test battery (constraints/FK/file-persistence/migration harness)
+- [ ] 01-03-PLAN.md — Pure-Dart domain (parseAmountMinor, LedgerMath sign theorem, FriendBalance/EntryDraft) + LedgerRepository as the single read/write path with transactional invariants + watchBalances/watchHistory + Riverpod providers + domain/repo test battery
+- [ ] 01-04-PLAN.md — Vertical slice (tracer): debug balances home rendering exact paise from the live stream + two-run AVD smoke (seed → cold process → verify net 32550 → tombstone → 45075, network cut) + phase static gates (no-INTERNET-permission, no EOL packages, no binary float, migration idempotence, full suite green)
 
 ### Phase 2: Core Screens — Home + Quick Entry
 **Goal**: Opening the app lands on a deterministic balances-first home, and recording any entry takes ≤10 seconds one-handed on a phone.
@@ -117,7 +118,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation & Ledger Core | 0/3 | Not started | - |
+| 1. Foundation & Ledger Core | 0/4 | Not started | - |
 | 2. Core Screens — Home + Quick Entry | 0/3 | Not started | - |
 | 3. History, Settle-Up & Corrections | 0/3 | Not started | - |
 | 4. India Hardening & Conveniences | 0/3 | Not started | - |
